@@ -2,20 +2,22 @@
 
 **Buğra Yüksel** · Veri Madenciliği
 
+**[Etkileşimli paneli tarayıcıda aç ↗](https://bugrayuksel26.github.io/fasulye-xgboost/)** · [Proje raporu (PDF)](https://bugrayuksel26.github.io/fasulye-xgboost/rapor.pdf)
+
 Sıra ve Dermason fasulyesini şekline bakarak ayırmak ne kadar zor? Yedi çeşidi sınıflandıran model, 2.709 test örneğinin 191’inde yanıldı. **Bu hataların 100’ü Sıra ile Dermason arasında.** Modelin en yüksek sınıf skorunu kullanarak hangi taneleri ikinci bir kontrole ayırabileceğimi araştırdım.
 
-[Proje raporu](rapor.pdf) · [Hata analizi ve sınıf katkıları](hata-analizi.ipynb) · [Etkileşimli inceleme](inceleme.html) · [Sonuç tabloları](sonuclar/)
+[Hata analizi ve sınıf katkıları](hata-analizi.ipynb) · [Sonuç tabloları](sonuclar/)
 
-![Test örneklerini, karışıklık matrisini ve inceleme eşiğini gösteren ekran](panel.png)
+[![Test örneklerini, karışıklık matrisini ve inceleme eşiğini gösteren ekran](panel.png)](https://bugrayuksel26.github.io/fasulye-xgboost/)
 
 ## Bir dakikalık deneme
 
-1. [inceleme.html](inceleme.html) dosyasını indirip tarayıcıda aç. Sayfa internet bağlantısı olmadan çalışır.
+1. [Paneli aç](https://bugrayuksel26.github.io/fasulye-xgboost/). Dosya indirmen veya Python kurman gerekmez.
 2. **Eşiği kaldır** düğmesiyle bütün tahminleri kabul et. 191 yanlış etiket var.
 3. Seçilen 0,78 eşiğine dön. **İncelemeye ayrılanlar** filtresini seçip Sıra satırı ile Dermason sütununun kesişimine tıkla. Oklarla taneleri incele.
 4. Eşiği 0,90’a getir. Otomatik kararlardaki hata sayısı 57’den 29’a düşüyor. Bunun karşılığında 210 tane daha kontrol gerekiyor.
 
-Panel kayıtlı test tahminlerini gösteriyor. Yeni ölçümlerle sınıflandırma için [tahmin.py](tahmin.py) kullanılabilir.
+Panel kayıtlı test tahminlerini gösteriyor. Çevrimdışı kullanım için `inceleme.html` dosyası yeterli. Yeni ölçümlerle sınıflandırma için [tahmin.py](tahmin.py) kullanılabilir.
 
 ## Deney
 

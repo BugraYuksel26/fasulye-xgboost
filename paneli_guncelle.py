@@ -20,6 +20,7 @@ def guncelle():
     _, sonra = kalan.split("</script>", 1)
     json_metin = json.dumps(veri, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
     yol.write_text(once + bas + json_metin + "</script>" + sonra, encoding="utf-8")
+    (KOK / "docs" / "index.html").write_bytes(yol.read_bytes())
 
 
 if __name__ == "__main__":

@@ -78,6 +78,11 @@ class Deney(unittest.TestCase):
         self.assertAlmostEqual(rapor.dogruluk, (t==y).mean())
         pd.testing.assert_frame_equal(esik_tablosu(y, self.p), pd.read_csv(CIKTI / "test_esikleri.csv"))
 
+    def test_yayin(self):
+        for kaynak, sayfa in [("inceleme.html", "index.html"), ("rapor.pdf", "rapor.pdf")]:
+            with self.subTest(dosya=kaynak):
+                self.assertEqual((KOK / kaynak).read_bytes(), (KOK / "docs" / sayfa).read_bytes())
+
     def test_panel(self):
         html = (KOK / "inceleme.html").read_text(encoding="utf8")
         veri = json.loads(html.split('id="veri">')[1].split("</script>")[0])
